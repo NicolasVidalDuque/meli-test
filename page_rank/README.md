@@ -1,4 +1,157 @@
-# Architecture Diagrams
+# PageRank Analysis - Docker Setup Guide
+
+A containerized PageRank graph analysis application for web graph datasets. This tool computes PageRank, HITS (Hubs & Authorities), and generates interactive visualizations.
+
+> AI Tools such as ChatGPT, Claude and copilot were used during the creation of this solution.
+
+---
+
+## Prerequisites
+
+- Docker installed ([Get Docker](https://docs.docker.com/get-docker/))
+- Git installed
+- A dataset file named `web-Stanford.txt` (edge list format)
+
+---
+
+## Quick Start
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/meli-pagerank.git
+cd meli-pagerank/page_rank
+```
+
+### 2. Build the Docker Image
+
+```bash
+docker build -t pagerank .
+```
+
+This creates a Docker image named `pagerank` with all required dependencies (NetworkX, Pandas, NumPy, PyVis, Matplotlib, etc.).
+
+### 3. Run the Analysis
+
+**Important**: Replace `/absolute/path/to/data` with the **absolute path** to the directory containing your `web-Stanford.txt` file.
+
+```bash
+docker run --rm \
+  -v /absolute/path/to/data:/app/data:ro \
+  -v "$(pwd)/out:/app/out" \
+  pagerank \
+  --input /app/data/web-Stanford.txt \
+  --max-edges 50000 \
+  --topk 20 \
+  --out-dir /app/out
+```
+
+**Example** (macOS/Linux):
+```bash
+docker run --rm \
+  -v /Users/john/datasets:/app/data:ro \
+  -v "$(pwd)/out:/app/out" \
+  pagerank \
+  --input /app/data/web-Stanford.txt \
+  --max-edges 50000 \
+  --topk 20 \
+  --out-dir /app/out
+```
+
+**Example** (Windows PowerShell):
+```powershell
+docker run --rm `
+  -v C:\Users\john\datasets:/app/data:ro `
+  -v ${PWD}\out:/app/out `
+  pagerank `
+  --input /app/data/web-Stanford.txt `
+  --max-edges 50000 `
+  --topk 20 `
+  --out-dir /app/out
+```
+
+---
+
+## Command Explanation
+
+### Volume Mounts
+
+- **`-v /absolute/path/to/data:/app/data:ro`**
+  - Mounts your local data directory to `/app/data` inside the container
+  - `:ro` = read-only (protects your original data)
+  - **Must contain** a file named `web-Stanford.txt`
+  - Use absolute path (e.g., `/Users/john/datasets` or `C:\Users\john\datasets`)
+
+- **`-v "$(pwd)/out:/app/out"`**
+  - Mounts the local `out/` directory for results
+  - Results will appear in your local `page_rank/out/` folder
+  - Read-write enabled (container can write output files)
+
+### Flags
+
+- **`--rm`** - Automatically removes the container after it exits (cleanup)
+- **`pagerank`** - The name of the Docker image to run
+
+---
+
+## Available Arguments
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| `--input` | string | **required** | Path to edge list file (must be `/app/data/web-Stanford.txt`) |
+| `--max-edges` | int | 50000 | Maximum number of edges to load from the dataset |
+| `--topk` | int | 20 | Number of top-ranked nodes to extract in the final CSV |
+| `--sub_k` | int | 50 | Number of nodes to include in the explanatory subgraph visualization |
+| `--sampling` | string | `simple` | Sampling strategy: `simple` (sequential) or `snowball` (BFS-based) |
+| `--out-dir` | string | `out` | Output directory path (use `/app/out` for Docker) |
+
+---
+
+## Usage Examples
+
+### 1. Small Test Run (1,000 edges)
+
+Good for testing or quick analysis:
+
+```bash
+docker run --rm \
+  -v /absolute/path/to/data:/app/data:ro \
+  -v "$(pwd)/out:/app/out" \
+  pagerank \
+  --input /app/data/web-Stanford.txt \
+  --max-edges 1000 \
+  --topk 10 \
+  --out-dir /app/out
+```
+
+---
+
+## Output Files
+
+After running, check the `out/` directory for:
+
+### 1. `top_20_pagerank.csv` (or `top_N_pagerank.csv`)
+
+CSV file with top-ranked nodes and their metrics:
+
+| Column | Description |
+|--------|-------------|
+| `node` | Node identifier |
+| `pagerank` | PageRank score (importance measure) |
+| `authority` | HITS authority score (quality of incoming links) |
+| `hub` | HITS hub score (quality of outgoing links) |
+| `in_degree` | Number of incoming edges |
+| `out_degree` | Number of outgoing edges |
+
+### 2. `explanatory_subgraph.html`
+
+Interactive visualization built with PyVis:
+- Zoom, pan, drag nodes
+- Hover to see node details
+- Node size = PageRank score
+- Open in any web browser
+
+# Entity Relationship Diagram
 
 ## 1. ENTITY RELATIONSHIP DIAGRAM (ERD)
 

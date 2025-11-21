@@ -1,8 +1,3 @@
-#!/usr/bin/env python3
-"""
-Refactored web graph analysis with clean architecture, design patterns, and modularity.
-"""
-
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Dict, List, Tuple, Set, Optional
