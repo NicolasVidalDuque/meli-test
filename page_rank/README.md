@@ -1,39 +1,39 @@
-# PageRank Analysis - Docker Setup Guide
+# Guía de Configuración con Docker + Análisis de PageRank + ERD del code
 
-A containerized PageRank graph analysis application for web graph datasets. This tool computes PageRank, HITS (Hubs & Authorities), and generates interactive visualizations.
+Una aplicación en Docker para el análisis de grafos PageRank en conjuntos de datos de la web. Esta herramienta calcula PageRank, HITS (Hubs & Authorities) y genera visualizaciones interactivas.
 
-> AI Tools such as ChatGPT, Claude and copilot were used during the creation of this solution.
+> Se utilizaron herramientas de IA como ChatGPT, Claude y Copilot durante la creación de esta solución.
 
----
+-----
 
-## Prerequisites
+## Requisitos Previos
 
-- Docker installed ([Get Docker](https://docs.docker.com/get-docker/))
-- Git installed
-- A dataset file named `web-Stanford.txt` (edge list format)
+  - Docker instalado ([Obtener Docker](https://docs.docker.com/get-docker/))
+  - Git instalado
+  - Un archivo de conjunto de datos llamado `web-Stanford.txt` (formato de lista de aristas / *edge list*)
 
----
+-----
 
-## Quick Start
+## Inicio Rápido
 
-### 1. Clone the Repository
+### 1\. Clonar el Repositorio
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/meli-pagerank.git
+git clone https://github.com/TU_USUARIO/meli-pagerank.git
 cd meli-pagerank/page_rank
 ```
 
-### 2. Build the Docker Image
+### 2\. Construir la Imagen de Docker
 
 ```bash
 docker build -t pagerank .
 ```
 
-This creates a Docker image named `pagerank` with all required dependencies (NetworkX, Pandas, NumPy, PyVis, Matplotlib, etc.).
+Esto crea una imagen de Docker llamada `pagerank` con todas las dependencias requeridas.
 
-### 3. Run the Analysis
+### 3\. Ejecutar el Análisis
 
-**Important**: Replace `/absolute/path/to/data` with the **absolute path** to the directory containing your `web-Stanford.txt` file.
+**Importante**: Reemplaza `/absolute/path/to/data` con la **ruta absoluta** al directorio que contiene tu archivo `web-Stanford.txt`.
 
 ```bash
 docker run --rm \
@@ -46,7 +46,8 @@ docker run --rm \
   --out-dir /app/out
 ```
 
-**Example** (macOS/Linux):
+**Ejemplo** (macOS/Linux):
+
 ```bash
 docker run --rm \
   -v /Users/john/datasets:/app/data:ro \
@@ -58,7 +59,8 @@ docker run --rm \
   --out-dir /app/out
 ```
 
-**Example** (Windows PowerShell):
+**Ejemplo** (Windows PowerShell):
+
 ```powershell
 docker run --rm `
   -v C:\Users\john\datasets:/app/data:ro `
@@ -70,48 +72,50 @@ docker run --rm `
   --out-dir /app/out
 ```
 
----
+-----
 
-## Command Explanation
+## Explicación de Comandos
 
-### Volume Mounts
+### Montaje de Volúmenes
 
-- **`-v /absolute/path/to/data:/app/data:ro`**
-  - Mounts your local data directory to `/app/data` inside the container
-  - `:ro` = read-only (protects your original data)
-  - **Must contain** a file named `web-Stanford.txt`
-  - Use absolute path (e.g., `/Users/john/datasets` or `C:\Users\john\datasets`)
+  - **`-v /absolute/path/to/data:/app/data:ro`**
 
-- **`-v "$(pwd)/out:/app/out"`**
-  - Mounts the local `out/` directory for results
-  - Results will appear in your local `page_rank/out/` folder
-  - Read-write enabled (container can write output files)
+      - Monta tu directorio de datos local en `/app/data` dentro del contenedor.
+      - `:ro` = solo lectura (protege tus datos originales).
+      - **Debe contener** un archivo llamado `web-Stanford.txt`.
+      - Usa la ruta absoluta (ej. `/Users/john/datasets` o `C:\Users\john\datasets`).
 
-### Flags
+  - **`-v "$(pwd)/out:/app/out"`**
 
-- **`--rm`** - Automatically removes the container after it exits (cleanup)
-- **`pagerank`** - The name of the Docker image to run
+      - Monta el directorio local `out/` para los resultados.
+      - Los resultados aparecerán en tu carpeta local `page_rank/out/`.
+      - Lectura y escritura habilitadas (el contenedor puede escribir archivos de salida).
 
----
+### Banderas (Flags)
 
-## Available Arguments
+  - **`--rm`** - Elimina automáticamente el contenedor después de que termina (limpieza).
+  - **`pagerank`** - El nombre de la imagen de Docker a ejecutar.
 
-| Argument | Type | Default | Description |
+-----
+
+## Argumentos Disponibles
+
+| Argumento | Tipo | Predeterminado | Descripción |
 |----------|------|---------|-------------|
-| `--input` | string | **required** | Path to edge list file (must be `/app/data/web-Stanford.txt`) |
-| `--max-edges` | int | 50000 | Maximum number of edges to load from the dataset |
-| `--topk` | int | 20 | Number of top-ranked nodes to extract in the final CSV |
-| `--sub_k` | int | 50 | Number of nodes to include in the explanatory subgraph visualization |
-| `--sampling` | string | `simple` | Sampling strategy: `simple` (sequential) or `snowball` (BFS-based) |
-| `--out-dir` | string | `out` | Output directory path (use `/app/out` for Docker) |
+| `--input` | string | **requerido** | Ruta al archivo de lista de aristas (debe ser `/app/data/web-Stanford.txt`) |
+| `--max-edges` | int | 50000 | Número máximo de aristas a cargar del conjunto de datos |
+| `--topk` | int | 20 | Número de nodos mejor clasificados para extraer en el CSV final |
+| `--sub_k` | int | 50 | Número de nodos a incluir en la visualización del subgrafo explicativo |
+| `--sampling` | string | `simple` | Estrategia de muestreo: `simple` (secuencial) o `snowball` (basado en BFS) |
+| `--out-dir` | string | `out` | Ruta del directorio de salida (usar `/app/out` para Docker) |
 
----
+-----
 
-## Usage Examples
+## Ejemplos de Uso
 
-### 1. Small Test Run (1,000 edges)
+### 1\. Prueba Pequeña (1,000 aristas)
 
-Good for testing or quick analysis:
+Bueno para pruebas o análisis rápidos:
 
 ```bash
 docker run --rm \
@@ -124,34 +128,96 @@ docker run --rm \
   --out-dir /app/out
 ```
 
+-----
+
+## Archivos de Output
+
+Después de ejecutar, revisa el directorio `out/` para encontrar:
+
+### 1\. `top_20_pagerank.csv` (o `top_N_pagerank.csv`)
+
+Archivo CSV con los nodos mejor clasificados y sus métricas:
+
+| Columna | Descripción |
+|--------|-------------|
+| `node` | Identificador del nodo |
+| `pagerank` | Puntuación PageRank (medida de importancia) |
+| `authority` | Puntuación de autoridad HITS (calidad de los enlaces entrantes) |
+| `hub` | Puntuación de hub HITS (calidad de los enlaces salientes) |
+| `in_degree` | Número de aristas entrantes |
+| `out_degree` | Número de aristas salientes |
+
+### 2\. `explanatory_subgraph.html`
+
+Visualización interactiva construida con PyVis:
+
+  - Zoom, paneo, arrastrar nodos
+  - Pasa el cursor para ver detalles del nodo
+  - Tamaño del nodo = Puntuación PageRank
+  - Abrir en cualquier navegador web
+
+# Conclusiones -> Para 5000 Edges
+
+### 1. Nodo 2 -> Estructura de navegacion (Router)
+El **Nodo 2** tiene un PageRank (0.025) que es **10 veces superior** al del siguiente competidor.
+Sin embargo:
+* Tiene un equilibrio perfecto de entradas y salidas (31 in / 31 out).
+
+* **El Insight:** El Nodo 2 es tipo *Home Page* de navegación. Todo el tráfico pasa por él, pero no retiene valor ni conocimiento. Es  infraestructura.
+* **El Riesgo:** Estructuralmente, es el punto fallo critico. Si el nodo falla, la red pierde su punto de ruteo, aunque el nodo en sí no aporte contenido de valor.
+
+### 2. Nodos Autoridad
+
+> 226411, 105607, 234704, 38342, 167295, 76448, 41825, 180949, 13, 124470, 81435, 198090, 214128, 34573, 245659, 38, 225872, 35, 140928
+
+Grupo de nodos (encabezados por el 226411 y el 105607) tienen un PageRank bajo (apenas 0.002), pero **Autoridades** en comparación con el Nodo 2.
+
+* **El Insight:** Observa el **Nodo 226411**. Aunque su PageRank es bajo, tiene el **In-Degree más alto de la tabla (82)** y un puntaje de Hub ($3,11 \times 10^{10}$). Estos nodos son **Conectores Conocientes**. No solo tienen la información (Autoridad), sino que también saben a quién más enlazar (Hub).
+* **La Oportunidad:** Estos nodos son los motores de la red. Tienen más enlaces entrantes que el Nodo 2, por lo que son la referencia técnica real.
+
+### 3. Los Nodos "Clonados" (76448, 41825, 180949, 13)
+Estos cuatro nodos comparten **exactamente el mismo PageRank (0.002033...)** y la misma estructura de enlaces (3 in / 3 out).
+
+* **El Insight:** Estos nodos tienen autoridad cero o cercana. Son páginas "zombies" o contenido duplicado que el algoritmo trata por igual simplemente porque tienen la misma posicion topologica en la red. Se consideran **content leaf nodes** (blogs, paginas de producto, articulos)
+
 ---
 
-## Output Files
+## Recomendaciones Estratégicas
 
-After running, check the `out/` directory for:
+### Consideraciones y caso de uso: E-commerce
+1.  **Nodo 2 (La Fachada):** Tiene el PageRank más alto (0.025), pero su Autoridad y Hub son casi **CERO**. Es pura cáscara. En un e-commerce esto suele ser la **Home Page** mal optimizada: recibe todo el tráfico, pero no transfiere valor a los productos porque su estructura de enlaces internos es deficiente.
+2.  **El grupo de alta autoridad (226411, 234704, 105607):** Estos nodos tienen la Autoridad alta en comparacion con el resto. Tienen muchos enlaces entrantes (In-degree 60-80). Estos son tus **Productos Estrella (Best Sellers)**.
+3.  **Los "Distribuidores Diluidos" (124470, 225872):** Tienen un Out-Degree altísimo (68 y 189 enlaces salientes) pero una autoridad baja. En e-commerce estas se ven como páginas de **Categorías Gigantes** o listas de "Ver todo". Enlazan a demasiadas cosas, diluyendo su poder.
 
-### 1. `top_20_pagerank.csv` (or `top_N_pagerank.csv`)
+---
 
-CSV file with top-ranked nodes and their metrics:
+### 3 Recomendaciones Estratégicas para E-commerce
 
-| Column | Description |
-|--------|-------------|
-| `node` | Node identifier |
-| `pagerank` | PageRank score (importance measure) |
-| `authority` | HITS authority score (quality of incoming links) |
-| `hub` | HITS hub score (quality of outgoing links) |
-| `in_degree` | Number of incoming edges |
-| `out_degree` | Number of outgoing edges |
+#### 1. Estrategia "Hub de Autoridad": Convertir la Home (Nodo 2) en puntero hacia los Productos Estrella
+* **El Problema:** El Nodo 2 (Home) tiene todo el tráfico (PageRank) pero Autoridad cero y Hub cero. Los usuarios llegan y el valor se estanca.
+* **La Acción:** Dejar de tratar la Home como un menú de navegación genérico. Enlazar manualmente y con contexto (texto ancla) desde la Home directamente a los nodos del "Grupo de Oro" (226411, 105607).
+* **Implementación E-commerce:**
+    > Crear una sección en la Home llamada **"Los Favoritos de los Expertos"** o **"Tendencias de la Semana"**. En lugar de enlazar a la categoría "Zapatos", enlazar directamente a la ficha de producto del zapato específico (Nodo 226411). Esto transfiere el PageRank del Nodo 2 directamente al nodo de la Autoridad, potenciando el posicionamiento en el Search Engine -> explotar la iteratividad de la evaluacion pagerank. 
 
-### 2. `explanatory_subgraph.html`
+#### 2. Estrategia "Cross-Selling Horizontal": Romper los 
+* **El Problema:** Los nodos con alta autoridad (como el 234704 y el 105607) tienen muchos enlaces entrantes (In-degree >50) pero actúan como islas. Acumulan valor de entrada pero no lo comparten entre sí para la calidad del puntaje del nodo.
+* **La Acción:** Crear un anillo de enlaces entre estos productos de alta autoridad para compartir el **famoso** "link juice".
+* **Implementación E-commerce:**
+    * En la página de producto del **Nodo 226411** (producto más fuerte), añadir un bloque de *"Comprados frecuentemente juntos"* o *"Alternativas Premium"*.
+    * Asegurarse de que este bloque enlace **exclusivamente** a los otros nodos de alta autoridad (105607, 234704).
+    * **Resultado:** Creacion un clúster de relevancia temática. Si un producto sube en Google, arrastra a los demás hacia arriba.
 
-Interactive visualization built with PyVis:
-- Zoom, pan, drag nodes
-- Hover to see node details
-- Node size = PageRank score
-- Open in any web browser
+#### 3. Estrategia Consolidación: Arreglar el Nodo 225872
+* **El Problema:** El Nodo 225872 tiene 189 enlaces salientes (Out-degree) pero autoridad casi 0 -> ($10^{-6}$). Es una página de categoría o etiqueta que está "sangrando" valor. Al enlazar a 189 sitios, cada enlace recibe una fracción minúscula de valor.
+* **La Acción:** Reducir la cantidad de enlaces salientes o paginar el contenido para concentrar la autoridad.
+* **Implementación E-commerce:**
+    * Si el Nodo 225872 es una página de categoría "Ver Todo" con 189 productos -> cambiar.
+    * Divídela en sub-categorías más específicas (ej: "Zapatos Rojos", "Zapatos de Cuero").
+    * El objetivo es que esta página enlace solo a los 20-30 productos más relevantes, aumentando el valor que cada producto recibe.
 
-# Entity Relationship Diagram
+---
+
+# Estructuracion del codigo
 
 ## 1. ENTITY RELATIONSHIP DIAGRAM (ERD)
 
