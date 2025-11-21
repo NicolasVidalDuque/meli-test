@@ -1,0 +1,222 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 900px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+             #loadingBar {
+                 position:absolute;
+                 top:0px;
+                 left:0px;
+                 width: 100%;
+                 height: 900px;
+                 background-color:rgba(200,200,200,0.8);
+                 -webkit-transition: all 0.5s ease;
+                 -moz-transition: all 0.5s ease;
+                 -ms-transition: all 0.5s ease;
+                 -o-transition: all 0.5s ease;
+                 transition: all 0.5s ease;
+                 opacity:1;
+             }
+
+             #bar {
+                 position:absolute;
+                 top:0px;
+                 left:0px;
+                 width:20px;
+                 height:20px;
+                 margin:auto auto auto auto;
+                 border-radius:11px;
+                 border:2px solid rgba(30,30,30,0.05);
+                 background: rgb(0, 173, 246); /* Old browsers */
+                 box-shadow: 2px 0px 4px rgba(0,0,0,0.4);
+             }
+
+             #border {
+                 position:absolute;
+                 top:10px;
+                 left:10px;
+                 width:500px;
+                 height:23px;
+                 margin:auto auto auto auto;
+                 box-shadow: 0px 0px 4px rgba(0,0,0,0.2);
+                 border-radius:10px;
+             }
+
+             #text {
+                 position:absolute;
+                 top:8px;
+                 left:530px;
+                 width:30px;
+                 height:50px;
+                 margin:auto auto auto auto;
+                 font-size:22px;
+                 color: #000000;
+             }
+
+             div.outerBorder {
+                 position:relative;
+                 top:400px;
+                 width:600px;
+                 height:44px;
+                 margin:auto auto auto auto;
+                 border:8px solid rgba(0,0,0,0.1);
+                 background: rgb(252,252,252); /* Old browsers */
+                 background: -moz-linear-gradient(top,  rgba(252,252,252,1) 0%, rgba(237,237,237,1) 100%); /* FF3.6+ */
+                 background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(252,252,252,1)), color-stop(100%,rgba(237,237,237,1))); /* Chrome,Safari4+ */
+                 background: -webkit-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* Chrome10+,Safari5.1+ */
+                 background: -o-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* Opera 11.10+ */
+                 background: -ms-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* IE10+ */
+                 background: linear-gradient(to bottom,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* W3C */
+                 filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fcfcfc', endColorstr='#ededed',GradientType=0 ); /* IE6-9 */
+                 border-radius:72px;
+                 box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+             }
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+            <div id="loadingBar">
+              <div class="outerBorder">
+                <div id="text">0%</div>
+                <div id="border">
+                  <div id="bar"></div>
+                </div>
+              </div>
+            </div>
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#97c2fc", "id": "54582", "label": "54582", "shape": "dot", "size": 6, "title": "node: 54582\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "2", "label": "2", "shape": "dot", "size": 9.346684231507092, "title": "node: 2\u003cbr\u003epagerank: 0.233667\u003cbr\u003ein_degree: 31", "value": 0.2336671057876773}, {"color": "#97c2fc", "id": "140864", "label": "140864", "shape": "dot", "size": 6, "title": "node: 140864\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "251796", "label": "251796", "shape": "dot", "size": 6, "title": "node: 251796\u003cbr\u003epagerank: 0.007839\u003cbr\u003ein_degree: 5", "value": 0.007838792150513273}, {"color": "#97c2fc", "id": "68889", "label": "68889", "shape": "dot", "size": 6, "title": "node: 68889\u003cbr\u003epagerank: 0.008876\u003cbr\u003ein_degree: 5", "value": 0.008875832567721502}, {"color": "#97c2fc", "id": "95163", "label": "95163", "shape": "dot", "size": 6, "title": "node: 95163\u003cbr\u003epagerank: 0.007839\u003cbr\u003ein_degree: 5", "value": 0.007838792150513273}, {"color": "#97c2fc", "id": "136821", "label": "136821", "shape": "dot", "size": 6, "title": "node: 136821\u003cbr\u003epagerank: 0.008961\u003cbr\u003ein_degree: 5", "value": 0.008960506735460946}, {"color": "#97c2fc", "id": "272442", "label": "272442", "shape": "dot", "size": 6, "title": "node: 272442\u003cbr\u003epagerank: 0.007839\u003cbr\u003ein_degree: 5", "value": 0.007838792150513273}, {"color": "#97c2fc", "id": "96512", "label": "96512", "shape": "dot", "size": 6, "title": "node: 96512\u003cbr\u003epagerank: 0.003658\u003cbr\u003ein_degree: 1", "value": 0.0036575704628705047}, {"color": "#97c2fc", "id": "186750", "label": "186750", "shape": "dot", "size": 6, "title": "node: 186750\u003cbr\u003epagerank: 0.009875\u003cbr\u003ein_degree: 3", "value": 0.009875461104298723}, {"color": "#97c2fc", "id": "17794", "label": "17794", "shape": "dot", "size": 6, "title": "node: 17794\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "225119", "label": "225119", "shape": "dot", "size": 6, "title": "node: 225119\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "105318", "label": "105318", "shape": "dot", "size": 6, "title": "node: 105318\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "6540", "label": "6540", "shape": "dot", "size": 6, "title": "node: 6540\u003cbr\u003epagerank: 0.014633\u003cbr\u003ein_degree: 1", "value": 0.014633080587556867}, {"color": "#97c2fc", "id": "6", "label": "6", "shape": "dot", "size": 6, "title": "node: 6\u003cbr\u003epagerank: 0.027730\u003cbr\u003ein_degree: 2", "value": 0.027729953263278442}, {"color": "#97c2fc", "id": "59745", "label": "59745", "shape": "dot", "size": 6, "title": "node: 59745\u003cbr\u003epagerank: 0.004115\u003cbr\u003ein_degree: 2", "value": 0.004115295329728496}, {"color": "#97c2fc", "id": "5", "label": "5", "shape": "dot", "size": 6, "title": "node: 5\u003cbr\u003epagerank: 0.004709\u003cbr\u003ein_degree: 3", "value": 0.004709438147613619}, {"color": "#97c2fc", "id": "14395", "label": "14395", "shape": "dot", "size": 6, "title": "node: 14395\u003cbr\u003epagerank: 0.005710\u003cbr\u003ein_degree: 4", "value": 0.005710196474796725}, {"color": "#97c2fc", "id": "67503", "label": "67503", "shape": "dot", "size": 6, "title": "node: 67503\u003cbr\u003epagerank: 0.010745\u003cbr\u003ein_degree: 7", "value": 0.010745018759800957}, {"color": "#97c2fc", "id": "134375", "label": "134375", "shape": "dot", "size": 6, "title": "node: 134375\u003cbr\u003epagerank: 0.012628\u003cbr\u003ein_degree: 7", "value": 0.012628168635218828}, {"color": "#97c2fc", "id": "170452", "label": "170452", "shape": "dot", "size": 6, "title": "node: 170452\u003cbr\u003epagerank: 0.013654\u003cbr\u003ein_degree: 7", "value": 0.013653705579866641}, {"color": "#97c2fc", "id": "220513", "label": "220513", "shape": "dot", "size": 6, "title": "node: 220513\u003cbr\u003epagerank: 0.005281\u003cbr\u003ein_degree: 4", "value": 0.005281300048861108}, {"color": "#97c2fc", "id": "190453", "label": "190453", "shape": "dot", "size": 6, "title": "node: 190453\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "10", "label": "10", "shape": "dot", "size": 6, "title": "node: 10\u003cbr\u003epagerank: 0.006945\u003cbr\u003ein_degree: 2", "value": 0.006945262035067993}, {"color": "#97c2fc", "id": "6536", "label": "6536", "shape": "dot", "size": 6, "title": "node: 6536\u003cbr\u003epagerank: 0.004818\u003cbr\u003ein_degree: 1", "value": 0.004817876394400253}, {"color": "#97c2fc", "id": "55087", "label": "55087", "shape": "dot", "size": 6, "title": "node: 55087\u003cbr\u003epagerank: 0.008913\u003cbr\u003ein_degree: 3", "value": 0.008913087319561697}, {"color": "#97c2fc", "id": "118572", "label": "118572", "shape": "dot", "size": 6, "title": "node: 118572\u003cbr\u003epagerank: 0.004818\u003cbr\u003ein_degree: 1", "value": 0.004817876394400253}, {"color": "#97c2fc", "id": "181714", "label": "181714", "shape": "dot", "size": 6, "title": "node: 181714\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "13", "label": "13", "shape": "dot", "size": 6, "title": "node: 13\u003cbr\u003epagerank: 0.018999\u003cbr\u003ein_degree: 3", "value": 0.018998704812797394}, {"color": "#97c2fc", "id": "41825", "label": "41825", "shape": "dot", "size": 6, "title": "node: 41825\u003cbr\u003epagerank: 0.018999\u003cbr\u003ein_degree: 3", "value": 0.018998704812797394}, {"color": "#97c2fc", "id": "76448", "label": "76448", "shape": "dot", "size": 6, "title": "node: 76448\u003cbr\u003epagerank: 0.018999\u003cbr\u003ein_degree: 3", "value": 0.018998704812797394}, {"color": "#97c2fc", "id": "180949", "label": "180949", "shape": "dot", "size": 6, "title": "node: 180949\u003cbr\u003epagerank: 0.018999\u003cbr\u003ein_degree: 3", "value": 0.018998704812797394}, {"color": "#97c2fc", "id": "73764", "label": "73764", "shape": "dot", "size": 6, "title": "node: 73764\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "6545", "label": "6545", "shape": "dot", "size": 6, "title": "node: 6545\u003cbr\u003epagerank: 0.004115\u003cbr\u003ein_degree: 2", "value": 0.004115295329728496}, {"color": "#97c2fc", "id": "25202", "label": "25202", "shape": "dot", "size": 6, "title": "node: 25202\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "53625", "label": "53625", "shape": "dot", "size": 6, "title": "node: 53625\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "64930", "label": "64930", "shape": "dot", "size": 6, "title": "node: 64930\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "84477", "label": "84477", "shape": "dot", "size": 6, "title": "node: 84477\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "98628", "label": "98628", "shape": "dot", "size": 6, "title": "node: 98628\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "100193", "label": "100193", "shape": "dot", "size": 6, "title": "node: 100193\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "102355", "label": "102355", "shape": "dot", "size": 6, "title": "node: 102355\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "105730", "label": "105730", "shape": "dot", "size": 6, "title": "node: 105730\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "115926", "label": "115926", "shape": "dot", "size": 6, "title": "node: 115926\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "163550", "label": "163550", "shape": "dot", "size": 6, "title": "node: 163550\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "164599", "label": "164599", "shape": "dot", "size": 6, "title": "node: 164599\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "175799", "label": "175799", "shape": "dot", "size": 6, "title": "node: 175799\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "178642", "label": "178642", "shape": "dot", "size": 6, "title": "node: 178642\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "204189", "label": "204189", "shape": "dot", "size": 6, "title": "node: 204189\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "204604", "label": "204604", "shape": "dot", "size": 6, "title": "node: 204604\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "210870", "label": "210870", "shape": "dot", "size": 6, "title": "node: 210870\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "213966", "label": "213966", "shape": "dot", "size": 6, "title": "node: 213966\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "241596", "label": "241596", "shape": "dot", "size": 6, "title": "node: 241596\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "243294", "label": "243294", "shape": "dot", "size": 6, "title": "node: 243294\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "246897", "label": "246897", "shape": "dot", "size": 6, "title": "node: 246897\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "251658", "label": "251658", "shape": "dot", "size": 6, "title": "node: 251658\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "252915", "label": "252915", "shape": "dot", "size": 6, "title": "node: 252915\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "280935", "label": "280935", "shape": "dot", "size": 6, "title": "node: 280935\u003cbr\u003epagerank: 0.009256\u003cbr\u003ein_degree: 1", "value": 0.009255867672449195}, {"color": "#97c2fc", "id": "37250", "label": "37250", "shape": "dot", "size": 6, "title": "node: 37250\u003cbr\u003epagerank: 0.003479\u003cbr\u003ein_degree: 1", "value": 0.003478756800444384}, {"color": "#97c2fc", "id": "56758", "label": "56758", "shape": "dot", "size": 6, "title": "node: 56758\u003cbr\u003epagerank: 0.003479\u003cbr\u003ein_degree: 1", "value": 0.003478756800444384}, {"color": "#97c2fc", "id": "182236", "label": "182236", "shape": "dot", "size": 6, "title": "node: 182236\u003cbr\u003epagerank: 0.003479\u003cbr\u003ein_degree: 1", "value": 0.003478756800444384}, {"color": "#97c2fc", "id": "215179", "label": "215179", "shape": "dot", "size": 6, "title": "node: 215179\u003cbr\u003epagerank: 0.003479\u003cbr\u003ein_degree: 1", "value": 0.003478756800444384}, {"color": "#97c2fc", "id": "216749", "label": "216749", "shape": "dot", "size": 6, "title": "node: 216749\u003cbr\u003epagerank: 0.003479\u003cbr\u003ein_degree: 1", "value": 0.003478756800444384}, {"color": "#97c2fc", "id": "224484", "label": "224484", "shape": "dot", "size": 6, "title": "node: 224484\u003cbr\u003epagerank: 0.003479\u003cbr\u003ein_degree: 1", "value": 0.003478756800444384}, {"color": "#97c2fc", "id": "241952", "label": "241952", "shape": "dot", "size": 6, "title": "node: 241952\u003cbr\u003epagerank: 0.003479\u003cbr\u003ein_degree: 1", "value": 0.003478756800444384}, {"color": "#97c2fc", "id": "281180", "label": "281180", "shape": "dot", "size": 6, "title": "node: 281180\u003cbr\u003epagerank: 0.003479\u003cbr\u003ein_degree: 1", "value": 0.003478756800444384}, {"color": "#97c2fc", "id": "47149", "label": "47149", "shape": "dot", "size": 6, "title": "node: 47149\u003cbr\u003epagerank: 0.006784\u003cbr\u003ein_degree: 1", "value": 0.006784432723732189}, {"color": "#97c2fc", "id": "18816", "label": "18816", "shape": "dot", "size": 6, "title": "node: 18816\u003cbr\u003epagerank: 0.005473\u003cbr\u003ein_degree: 1", "value": 0.00547297218579031}, {"color": "#97c2fc", "id": "182456", "label": "182456", "shape": "dot", "size": 6, "title": "node: 182456\u003cbr\u003epagerank: 0.005473\u003cbr\u003ein_degree: 1", "value": 0.00547297218579031}, {"color": "#97c2fc", "id": "4", "label": "4", "shape": "dot", "size": 6, "title": "node: 4\u003cbr\u003epagerank: 0.002850\u003cbr\u003ein_degree: 0", "value": 0.00285005110990655}, {"color": "#97c2fc", "id": "35716", "label": "35716", "shape": "dot", "size": 6, "title": "node: 35716\u003cbr\u003epagerank: 0.003658\u003cbr\u003ein_degree: 1", "value": 0.0036575704628705047}, {"color": "#97c2fc", "id": "59742", "label": "59742", "shape": "dot", "size": 6, "title": "node: 59742\u003cbr\u003epagerank: 0.014633\u003cbr\u003ein_degree: 1", "value": 0.014633080587556867}, {"color": "#97c2fc", "id": "52915", "label": "52915", "shape": "dot", "size": 6, "title": "node: 52915\u003cbr\u003epagerank: 0.003394\u003cbr\u003ein_degree: 1", "value": 0.00339408263270494}, {"color": "#97c2fc", "id": "132852", "label": "132852", "shape": "dot", "size": 6, "title": "node: 132852\u003cbr\u003epagerank: 0.003394\u003cbr\u003ein_degree: 1", "value": 0.00339408263270494}, {"color": "#97c2fc", "id": "161355", "label": "161355", "shape": "dot", "size": 6, "title": "node: 161355\u003cbr\u003epagerank: 0.003394\u003cbr\u003ein_degree: 1", "value": 0.00339408263270494}, {"color": "#97c2fc", "id": "181567", "label": "181567", "shape": "dot", "size": 6, "title": "node: 181567\u003cbr\u003epagerank: 0.003394\u003cbr\u003ein_degree: 1", "value": 0.00339408263270494}, {"color": "#97c2fc", "id": "183180", "label": "183180", "shape": "dot", "size": 6, "title": "node: 183180\u003cbr\u003epagerank: 0.003394\u003cbr\u003ein_degree: 1", "value": 0.00339408263270494}, {"color": "#97c2fc", "id": "201898", "label": "201898", "shape": "dot", "size": 6, "title": "node: 201898\u003cbr\u003epagerank: 0.003394\u003cbr\u003ein_degree: 1", "value": 0.00339408263270494}, {"color": "#97c2fc", "id": "216344", "label": "216344", "shape": "dot", "size": 6, "title": "node: 216344\u003cbr\u003epagerank: 0.003394\u003cbr\u003ein_degree: 1", "value": 0.00339408263270494}, {"color": "#97c2fc", "id": "222686", "label": "222686", "shape": "dot", "size": 6, "title": "node: 222686\u003cbr\u003epagerank: 0.003394\u003cbr\u003ein_degree: 1", "value": 0.00339408263270494}, {"color": "#97c2fc", "id": "246568", "label": "246568", "shape": "dot", "size": 6, "title": "node: 246568\u003cbr\u003epagerank: 0.003394\u003cbr\u003ein_degree: 1", "value": 0.00339408263270494}, {"color": "#97c2fc", "id": "273978", "label": "273978", "shape": "dot", "size": 6, "title": "node: 273978\u003cbr\u003epagerank: 0.003394\u003cbr\u003ein_degree: 1", "value": 0.00339408263270494}, {"color": "#97c2fc", "id": "13602", "label": "13602", "shape": "dot", "size": 6, "title": "node: 13602\u003cbr\u003epagerank: 0.004508\u003cbr\u003ein_degree: 1", "value": 0.004508002620797532}, {"color": "#97c2fc", "id": "89073", "label": "89073", "shape": "dot", "size": 6, "title": "node: 89073\u003cbr\u003epagerank: 0.007191\u003cbr\u003ein_degree: 2", "value": 0.0071914910763363265}, {"color": "#97c2fc", "id": "111928", "label": "111928", "shape": "dot", "size": 6, "title": "node: 111928\u003cbr\u003epagerank: 0.004508\u003cbr\u003ein_degree: 1", "value": 0.004508002620797532}, {"color": "#97c2fc", "id": "119176", "label": "119176", "shape": "dot", "size": 6, "title": "node: 119176\u003cbr\u003epagerank: 0.004508\u003cbr\u003ein_degree: 1", "value": 0.004508002620797532}, {"color": "#97c2fc", "id": "179645", "label": "179645", "shape": "dot", "size": 6, "title": "node: 179645\u003cbr\u003epagerank: 0.004508\u003cbr\u003ein_degree: 1", "value": 0.004508002620797532}, {"color": "#97c2fc", "id": "70563", "label": "70563", "shape": "dot", "size": 6, "title": "node: 70563\u003cbr\u003epagerank: 0.010426\u003cbr\u003ein_degree: 1", "value": 0.010426179829657241}, {"color": "#97c2fc", "id": "78056", "label": "78056", "shape": "dot", "size": 6, "title": "node: 78056\u003cbr\u003epagerank: 0.006784\u003cbr\u003ein_degree: 1", "value": 0.006784432723732189}, {"color": "#97c2fc", "id": "5030", "label": "5030", "shape": "dot", "size": 6, "title": "node: 5030\u003cbr\u003epagerank: 0.003250\u003cbr\u003ein_degree: 1", "value": 0.0032497719389960574}, {"color": "#97c2fc", "id": "13719", "label": "13719", "shape": "dot", "size": 6, "title": "node: 13719\u003cbr\u003epagerank: 0.003250\u003cbr\u003ein_degree: 1", "value": 0.0032497719389960574}, {"color": "#97c2fc", "id": "17567", "label": "17567", "shape": "dot", "size": 6, "title": "node: 17567\u003cbr\u003epagerank: 0.003250\u003cbr\u003ein_degree: 1", "value": 0.0032497719389960574}, {"color": "#97c2fc", "id": "20715", "label": "20715", "shape": "dot", "size": 6, "title": "node: 20715\u003cbr\u003epagerank: 0.003250\u003cbr\u003ein_degree: 1", "value": 0.0032497719389960574}, {"color": "#97c2fc", "id": "23805", "label": "23805", "shape": "dot", "size": 6, "title": "node: 23805\u003cbr\u003epagerank: 0.003250\u003cbr\u003ein_degree: 1", "value": 0.0032497719389960574}, {"color": "#97c2fc", "id": "45686", "label": "45686", "shape": "dot", "size": 6, "title": "node: 45686\u003cbr\u003epagerank: 0.003250\u003cbr\u003ein_degree: 1", "value": 0.0032497719389960574}, {"color": "#97c2fc", "id": "49102", "label": "49102", "shape": "dot", "size": 6, "title": "node: 49102\u003cbr\u003epagerank: 0.003250\u003cbr\u003ein_degree: 1", "value": 0.0032497719389960574}, {"color": "#97c2fc", "id": "59590", "label": "59590", "shape": "dot", "size": 6, "title": "node: 59590\u003cbr\u003epagerank: 0.003250\u003cbr\u003ein_degree: 1", "value": 0.0032497719389960574}, {"color": "#97c2fc", "id": "70993", "label": "70993", "shape": "dot", "size": 6, "title": "node: 70993\u003cbr\u003epagerank: 0.003250\u003cbr\u003ein_degree: 1", "value": 0.0032497719389960574}, {"color": "#97c2fc", "id": "86507", "label": "86507", "shape": "dot", "size": 6, "title": "node: 86507\u003cbr\u003epagerank: 0.003250\u003cbr\u003ein_degree: 1", "value": 0.0032497719389960574}, {"color": "#97c2fc", "id": "108157", "label": "108157", "shape": "dot", "size": 6, "title": "node: 108157\u003cbr\u003epagerank: 0.003250\u003cbr\u003ein_degree: 1", "value": 0.0032497719389960574}, {"color": "#97c2fc", "id": "119687", "label": "119687", "shape": "dot", "size": 6, "title": "node: 119687\u003cbr\u003epagerank: 0.003250\u003cbr\u003ein_degree: 1", "value": 0.0032497719389960574}, {"color": "#97c2fc", "id": "122938", "label": "122938", "shape": "dot", "size": 6, "title": "node: 122938\u003cbr\u003epagerank: 0.003250\u003cbr\u003ein_degree: 1", "value": 0.0032497719389960574}, {"color": "#97c2fc", "id": "145296", "label": "145296", "shape": "dot", "size": 6, "title": "node: 145296\u003cbr\u003epagerank: 0.003250\u003cbr\u003ein_degree: 1", "value": 0.0032497719389960574}, {"color": "#97c2fc", "id": "153026", "label": "153026", "shape": "dot", "size": 6, "title": "node: 153026\u003cbr\u003epagerank: 0.003250\u003cbr\u003ein_degree: 1", "value": 0.0032497719389960574}, {"color": "#97c2fc", "id": "161514", "label": "161514", "shape": "dot", "size": 6, "title": "node: 161514\u003cbr\u003epagerank: 0.003250\u003cbr\u003ein_degree: 1", "value": 0.0032497719389960574}, {"color": "#97c2fc", "id": "167818", "label": "167818", "shape": "dot", "size": 6, "title": "node: 167818\u003cbr\u003epagerank: 0.003250\u003cbr\u003ein_degree: 1", "value": 0.0032497719389960574}, {"color": "#97c2fc", "id": "205332", "label": "205332", "shape": "dot", "size": 6, "title": "node: 205332\u003cbr\u003epagerank: 0.003250\u003cbr\u003ein_degree: 1", "value": 0.0032497719389960574}, {"color": "#97c2fc", "id": "217423", "label": "217423", "shape": "dot", "size": 6, "title": "node: 217423\u003cbr\u003epagerank: 0.003250\u003cbr\u003ein_degree: 1", "value": 0.0032497719389960574}, {"color": "#97c2fc", "id": "260143", "label": "260143", "shape": "dot", "size": 6, "title": "node: 260143\u003cbr\u003epagerank: 0.003250\u003cbr\u003ein_degree: 1", "value": 0.0032497719389960574}, {"color": "#97c2fc", "id": "274389", "label": "274389", "shape": "dot", "size": 6, "title": "node: 274389\u003cbr\u003epagerank: 0.003250\u003cbr\u003ein_degree: 1", "value": 0.0032497719389960574}, {"color": "#97c2fc", "id": "255083", "label": "255083", "shape": "dot", "size": 6, "title": "node: 255083\u003cbr\u003epagerank: 0.005534\u003cbr\u003ein_degree: 1", "value": 0.005533539565445344}, {"color": "#97c2fc", "id": "12", "label": "12", "shape": "dot", "size": 6, "title": "node: 12\u003cbr\u003epagerank: 0.002850\u003cbr\u003ein_degree: 0", "value": 0.00285005110990655}]);
+                  edges = new vis.DataSet([{"arrows": "to", "from": "54582", "to": "2"}, {"arrows": "to", "from": "2", "to": "17794"}, {"arrows": "to", "from": "2", "to": "25202"}, {"arrows": "to", "from": "2", "to": "53625"}, {"arrows": "to", "from": "2", "to": "54582"}, {"arrows": "to", "from": "2", "to": "64930"}, {"arrows": "to", "from": "2", "to": "73764"}, {"arrows": "to", "from": "2", "to": "84477"}, {"arrows": "to", "from": "2", "to": "98628"}, {"arrows": "to", "from": "2", "to": "100193"}, {"arrows": "to", "from": "2", "to": "102355"}, {"arrows": "to", "from": "2", "to": "105318"}, {"arrows": "to", "from": "2", "to": "105730"}, {"arrows": "to", "from": "2", "to": "115926"}, {"arrows": "to", "from": "2", "to": "140864"}, {"arrows": "to", "from": "2", "to": "163550"}, {"arrows": "to", "from": "2", "to": "164599"}, {"arrows": "to", "from": "2", "to": "175799"}, {"arrows": "to", "from": "2", "to": "178642"}, {"arrows": "to", "from": "2", "to": "181714"}, {"arrows": "to", "from": "2", "to": "190453"}, {"arrows": "to", "from": "2", "to": "204189"}, {"arrows": "to", "from": "2", "to": "204604"}, {"arrows": "to", "from": "2", "to": "210870"}, {"arrows": "to", "from": "2", "to": "213966"}, {"arrows": "to", "from": "2", "to": "225119"}, {"arrows": "to", "from": "2", "to": "241596"}, {"arrows": "to", "from": "2", "to": "243294"}, {"arrows": "to", "from": "2", "to": "246897"}, {"arrows": "to", "from": "2", "to": "251658"}, {"arrows": "to", "from": "2", "to": "252915"}, {"arrows": "to", "from": "2", "to": "280935"}, {"arrows": "to", "from": "140864", "to": "2"}, {"arrows": "to", "from": "251796", "to": "68889"}, {"arrows": "to", "from": "251796", "to": "95163"}, {"arrows": "to", "from": "251796", "to": "136821"}, {"arrows": "to", "from": "251796", "to": "272442"}, {"arrows": "to", "from": "68889", "to": "37250"}, {"arrows": "to", "from": "68889", "to": "56758"}, {"arrows": "to", "from": "68889", "to": "95163"}, {"arrows": "to", "from": "68889", "to": "136821"}, {"arrows": "to", "from": "68889", "to": "182236"}, {"arrows": "to", "from": "68889", "to": "215179"}, {"arrows": "to", "from": "68889", "to": "216749"}, {"arrows": "to", "from": "68889", "to": "224484"}, {"arrows": "to", "from": "68889", "to": "241952"}, {"arrows": "to", "from": "68889", "to": "251796"}, {"arrows": "to", "from": "68889", "to": "272442"}, {"arrows": "to", "from": "68889", "to": "281180"}, {"arrows": "to", "from": "95163", "to": "68889"}, {"arrows": "to", "from": "95163", "to": "136821"}, {"arrows": "to", "from": "95163", "to": "251796"}, {"arrows": "to", "from": "95163", "to": "272442"}, {"arrows": "to", "from": "136821", "to": "52915"}, {"arrows": "to", "from": "136821", "to": "68889"}, {"arrows": "to", "from": "136821", "to": "95163"}, {"arrows": "to", "from": "136821", "to": "132852"}, {"arrows": "to", "from": "136821", "to": "161355"}, {"arrows": "to", "from": "136821", "to": "181567"}, {"arrows": "to", "from": "136821", "to": "183180"}, {"arrows": "to", "from": "136821", "to": "201898"}, {"arrows": "to", "from": "136821", "to": "216344"}, {"arrows": "to", "from": "136821", "to": "222686"}, {"arrows": "to", "from": "136821", "to": "246568"}, {"arrows": "to", "from": "136821", "to": "251796"}, {"arrows": "to", "from": "136821", "to": "272442"}, {"arrows": "to", "from": "136821", "to": "273978"}, {"arrows": "to", "from": "272442", "to": "68889"}, {"arrows": "to", "from": "272442", "to": "95163"}, {"arrows": "to", "from": "272442", "to": "136821"}, {"arrows": "to", "from": "272442", "to": "251796"}, {"arrows": "to", "from": "96512", "to": "186750"}, {"arrows": "to", "from": "186750", "to": "5030"}, {"arrows": "to", "from": "186750", "to": "13719"}, {"arrows": "to", "from": "186750", "to": "17567"}, {"arrows": "to", "from": "186750", "to": "20715"}, {"arrows": "to", "from": "186750", "to": "23805"}, {"arrows": "to", "from": "186750", "to": "45686"}, {"arrows": "to", "from": "186750", "to": "49102"}, {"arrows": "to", "from": "186750", "to": "59590"}, {"arrows": "to", "from": "186750", "to": "70993"}, {"arrows": "to", "from": "186750", "to": "86507"}, {"arrows": "to", "from": "186750", "to": "108157"}, {"arrows": "to", "from": "186750", "to": "119687"}, {"arrows": "to", "from": "186750", "to": "122938"}, {"arrows": "to", "from": "186750", "to": "145296"}, {"arrows": "to", "from": "186750", "to": "153026"}, {"arrows": "to", "from": "186750", "to": "161514"}, {"arrows": "to", "from": "186750", "to": "167818"}, {"arrows": "to", "from": "186750", "to": "205332"}, {"arrows": "to", "from": "186750", "to": "217423"}, {"arrows": "to", "from": "186750", "to": "260143"}, {"arrows": "to", "from": "186750", "to": "274389"}, {"arrows": "to", "from": "17794", "to": "2"}, {"arrows": "to", "from": "225119", "to": "2"}, {"arrows": "to", "from": "105318", "to": "2"}, {"arrows": "to", "from": "6540", "to": "6"}, {"arrows": "to", "from": "6", "to": "6540"}, {"arrows": "to", "from": "6", "to": "59742"}, {"arrows": "to", "from": "59745", "to": "5"}, {"arrows": "to", "from": "59745", "to": "14395"}, {"arrows": "to", "from": "59745", "to": "67503"}, {"arrows": "to", "from": "59745", "to": "134375"}, {"arrows": "to", "from": "59745", "to": "170452"}, {"arrows": "to", "from": "59745", "to": "220513"}, {"arrows": "to", "from": "5", "to": "6545"}, {"arrows": "to", "from": "5", "to": "14395"}, {"arrows": "to", "from": "5", "to": "59745"}, {"arrows": "to", "from": "5", "to": "67503"}, {"arrows": "to", "from": "5", "to": "134375"}, {"arrows": "to", "from": "5", "to": "170452"}, {"arrows": "to", "from": "5", "to": "220513"}, {"arrows": "to", "from": "14395", "to": "5"}, {"arrows": "to", "from": "14395", "to": "6545"}, {"arrows": "to", "from": "14395", "to": "59745"}, {"arrows": "to", "from": "14395", "to": "67503"}, {"arrows": "to", "from": "14395", "to": "134375"}, {"arrows": "to", "from": "14395", "to": "170452"}, {"arrows": "to", "from": "14395", "to": "220513"}, {"arrows": "to", "from": "67503", "to": "134375"}, {"arrows": "to", "from": "67503", "to": "170452"}, {"arrows": "to", "from": "134375", "to": "67503"}, {"arrows": "to", "from": "134375", "to": "89073"}, {"arrows": "to", "from": "134375", "to": "170452"}, {"arrows": "to", "from": "134375", "to": "255083"}, {"arrows": "to", "from": "170452", "to": "13602"}, {"arrows": "to", "from": "170452", "to": "67503"}, {"arrows": "to", "from": "170452", "to": "89073"}, {"arrows": "to", "from": "170452", "to": "111928"}, {"arrows": "to", "from": "170452", "to": "119176"}, {"arrows": "to", "from": "170452", "to": "134375"}, {"arrows": "to", "from": "170452", "to": "179645"}, {"arrows": "to", "from": "220513", "to": "14395"}, {"arrows": "to", "from": "220513", "to": "67503"}, {"arrows": "to", "from": "220513", "to": "134375"}, {"arrows": "to", "from": "220513", "to": "170452"}, {"arrows": "to", "from": "190453", "to": "2"}, {"arrows": "to", "from": "10", "to": "6536"}, {"arrows": "to", "from": "10", "to": "55087"}, {"arrows": "to", "from": "10", "to": "118572"}, {"arrows": "to", "from": "6536", "to": "10"}, {"arrows": "to", "from": "6536", "to": "55087"}, {"arrows": "to", "from": "55087", "to": "70563"}, {"arrows": "to", "from": "118572", "to": "10"}, {"arrows": "to", "from": "118572", "to": "55087"}, {"arrows": "to", "from": "181714", "to": "2"}, {"arrows": "to", "from": "13", "to": "41825"}, {"arrows": "to", "from": "13", "to": "76448"}, {"arrows": "to", "from": "13", "to": "180949"}, {"arrows": "to", "from": "41825", "to": "13"}, {"arrows": "to", "from": "41825", "to": "76448"}, {"arrows": "to", "from": "41825", "to": "180949"}, {"arrows": "to", "from": "76448", "to": "13"}, {"arrows": "to", "from": "76448", "to": "41825"}, {"arrows": "to", "from": "76448", "to": "180949"}, {"arrows": "to", "from": "180949", "to": "13"}, {"arrows": "to", "from": "180949", "to": "41825"}, {"arrows": "to", "from": "180949", "to": "76448"}, {"arrows": "to", "from": "73764", "to": "2"}, {"arrows": "to", "from": "6545", "to": "5"}, {"arrows": "to", "from": "6545", "to": "14395"}, {"arrows": "to", "from": "6545", "to": "67503"}, {"arrows": "to", "from": "6545", "to": "134375"}, {"arrows": "to", "from": "6545", "to": "170452"}, {"arrows": "to", "from": "6545", "to": "220513"}, {"arrows": "to", "from": "25202", "to": "2"}, {"arrows": "to", "from": "53625", "to": "2"}, {"arrows": "to", "from": "64930", "to": "2"}, {"arrows": "to", "from": "84477", "to": "2"}, {"arrows": "to", "from": "98628", "to": "2"}, {"arrows": "to", "from": "100193", "to": "2"}, {"arrows": "to", "from": "102355", "to": "2"}, {"arrows": "to", "from": "105730", "to": "2"}, {"arrows": "to", "from": "105730", "to": "18816"}, {"arrows": "to", "from": "105730", "to": "182456"}, {"arrows": "to", "from": "115926", "to": "2"}, {"arrows": "to", "from": "163550", "to": "2"}, {"arrows": "to", "from": "164599", "to": "2"}, {"arrows": "to", "from": "175799", "to": "2"}, {"arrows": "to", "from": "178642", "to": "2"}, {"arrows": "to", "from": "204189", "to": "2"}, {"arrows": "to", "from": "204604", "to": "2"}, {"arrows": "to", "from": "210870", "to": "2"}, {"arrows": "to", "from": "213966", "to": "2"}, {"arrows": "to", "from": "213966", "to": "47149"}, {"arrows": "to", "from": "241596", "to": "2"}, {"arrows": "to", "from": "243294", "to": "2"}, {"arrows": "to", "from": "246897", "to": "2"}, {"arrows": "to", "from": "246897", "to": "78056"}, {"arrows": "to", "from": "251658", "to": "2"}, {"arrows": "to", "from": "252915", "to": "2"}, {"arrows": "to", "from": "280935", "to": "2"}, {"arrows": "to", "from": "4", "to": "35716"}, {"arrows": "to", "from": "4", "to": "96512"}, {"arrows": "to", "from": "4", "to": "186750"}, {"arrows": "to", "from": "35716", "to": "186750"}, {"arrows": "to", "from": "59742", "to": "6"}, {"arrows": "to", "from": "12", "to": "68889"}, {"arrows": "to", "from": "12", "to": "95163"}, {"arrows": "to", "from": "12", "to": "136821"}, {"arrows": "to", "from": "12", "to": "251796"}, {"arrows": "to", "from": "12", "to": "272442"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"nodes": {"borderWidth": 1, "size": 25}, "physics": {"enabled": true}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+                      network.on("stabilizationProgress", function(params) {
+                          document.getElementById('loadingBar').removeAttribute("style");
+                          var maxWidth = 496;
+                          var minWidth = 20;
+                          var widthFactor = params.iterations/params.total;
+                          var width = Math.max(minWidth,maxWidth * widthFactor);
+                          document.getElementById('bar').style.width = width + 'px';
+                          document.getElementById('text').innerHTML = Math.round(widthFactor*100) + '%';
+                      });
+                      network.once("stabilizationIterationsDone", function() {
+                          document.getElementById('text').innerHTML = '100%';
+                          document.getElementById('bar').style.width = '496px';
+                          document.getElementById('loadingBar').style.opacity = 0;
+                          // really clean the dom element
+                          setTimeout(function () {document.getElementById('loadingBar').style.display = 'none';}, 500);
+                      });
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
